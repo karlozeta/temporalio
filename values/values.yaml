@@ -89,7 +89,7 @@ server:
             manageSchema: true
             pluginName: postgres12_pgx
             databaseName: tmprldcd
-            connectAddr: "127.0.0.1:54320"
+            connectAddr: "host.docker.interna:54320"
             connectProtocol: "tcp"
             user: "cnxtmpld"
             connectAttributes:
@@ -105,7 +105,7 @@ server:
             manageSchema: true
             pluginName: postgres12_pgx
             databaseName: tmplvdcd
-            connectAddr: "127.0.0.1:54320"
+            connectAddr: "host.docker.interna:54320"
             connectProtocol: "tcp"
             user: "cnxtmpld"
             connectAttributes:
