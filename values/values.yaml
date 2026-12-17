@@ -2,9 +2,9 @@
 # For AWS EKS production: Configure IRSA role with S3 permissions, remove endpoint/credentials
 # For LocalStack development: Keep endpoint in s3store, use test credentials
 
-serviceAccount:
-  create: true
-  name: temporal-sa
+# serviceAccount:
+#   create: true
+#   name: temporal-sa
   # For EKS with IRSA, add annotation pointing to the IAM role ARN:
   # extraAnnotations:
   #   eks.amazonaws.com/role-arn: "arn:aws:iam::ACCOUNT_ID:role/temporal-irsa-s3-role"
