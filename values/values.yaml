@@ -29,32 +29,32 @@ server:
   #     httpPort: 7246
   #     httpAppProtocol: http
 
-  archival:
-    history:
-      state: "enabled"
-      enableRead: true
-      provider:
-        s3store:
-          region: "us-east-1"
-          endpoint: "http://localstack.localstack.svc.cluster.local:4566"
-          s3ForcePathStyle: true
-    visibility:
-      state: "enabled"
-      enableRead: true
-      provider:
-        s3store:
-          region: "us-east-1"
-          endpoint: "http://localstack.localstack.svc.cluster.local:4566"
-          s3ForcePathStyle: true
+  # archival:
+  #   history:
+  #     state: "enabled"
+  #     enableRead: true
+  #     provider:
+  #       s3store:
+  #         region: "us-east-1"
+  #         endpoint: "http://localstack.localstack.svc.cluster.local:4566"
+  #         s3ForcePathStyle: true
+  #   visibility:
+  #     state: "enabled"
+  #     enableRead: true
+  #     provider:
+  #       s3store:
+  #         region: "us-east-1"
+  #         endpoint: "http://localstack.localstack.svc.cluster.local:4566"
+  #         s3ForcePathStyle: true
 
-  namespaceDefaults:
-    archival:
-      history:
-        state: "enabled"
-        URI: "s3://aws-archival"
-      visibility:
-        state: "enabled"
-        URI: "s3://aws-archival-visibility"
+  # namespaceDefaults:
+  #   archival:
+  #     history:
+  #       state: "enabled"
+  #       URI: "s3://aws-archival"
+  #     visibility:
+  #       state: "enabled"
+  #       URI: "s3://aws-archival-visibility"
 
   config:
     metrics:
@@ -64,12 +64,12 @@ server:
     namespaces:
       create: true
       namespace:
-        - name: approval-namespace
+        - name: compass
           retention: 30d
         # - name: approval-namespace2
         #   retention: 1h
-        # - name: default
-        #   retention: 1h
+        - name: default
+          retention: 1h
     # authorization:
     #   jwtKeyProvider:
     #     keySourceURIs:
@@ -89,7 +89,7 @@ server:
             manageSchema: true
             pluginName: postgres12_pgx
             databaseName: tmprldcd
-            connectAddr: "192.168.49.1:54320"
+            connectAddr: "127.0.0.1:54320"
             connectProtocol: "tcp"
             user: "cnxtmpld"
             connectAttributes:
@@ -105,7 +105,7 @@ server:
             manageSchema: true
             pluginName: postgres12_pgx
             databaseName: tmplvdcd
-            connectAddr: "192.168.49.1:54320"
+            connectAddr: "127.0.0.1:54320"
             connectProtocol: "tcp"
             user: "cnxtmpld"
             connectAttributes:
@@ -144,14 +144,14 @@ server:
           name: aws-secret-rds-temporal
           key: dbname
   frontend:
-    service:
-      type: LoadBalancer
-      annotations:
-        service.beta.kubernetes.io/aws-load-balancer-type: "external"
-        service.beta.kubernetes.io/aws-load-balancer-scheme: "internal"
-        service.beta.kubernetes.io/aws-load-balancer-nlb-target-type: "ip"
-        service.beta.kubernetes.io/aws-load-balancer-healthcheck-protocol: "TCP"
-        service.beta.kubernetes.io/aws-load-balancer-healthcheck-port: "traffic-port"
+    # service:
+    #   type: LoadBalancer
+    #   annotations:
+    #     service.beta.kubernetes.io/aws-load-balancer-type: "external"
+    #     service.beta.kubernetes.io/aws-load-balancer-scheme: "internal"
+    #     service.beta.kubernetes.io/aws-load-balancer-nlb-target-type: "ip"
+    #     service.beta.kubernetes.io/aws-load-balancer-healthcheck-protocol: "TCP"
+    #     service.beta.kubernetes.io/aws-load-balancer-healthcheck-port: "traffic-port"
     resources:
       requests:
         cpu: 500m
